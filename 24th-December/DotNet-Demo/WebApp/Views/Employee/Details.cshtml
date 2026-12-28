@@ -1,0 +1,18 @@
+﻿@model WebApp.Models.Employee
+
+@{
+    ViewData["Title"] = "Employee Details";
+}
+
+<h1>Employee Details</h1>
+
+<p><strong>Id:</strong> @Model.Id</p>
+<p><strong>Name:</strong> @Model.Name</p>
+<p><strong>Email:</strong> @Model.Email</p>
+<p><strong>Department:</strong> @Model.Department</p>
+<p><strong>Experience:</strong> @Model.Experience years</p>
+<p><strong>Salary:</strong> ₹@Model.Salary.ToString("N0")</p>
+
+<p>
+    <a asp-controller="Employee" asp-action="Register">Register Another Employee</a>
+</p>
