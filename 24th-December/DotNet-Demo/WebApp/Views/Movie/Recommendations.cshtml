@@ -1,0 +1,18 @@
+﻿@{
+    ViewData["Title"] = "Movie Recommendations";
+    var movies = ViewBag.Movies as List<string> ?? new List<string>();
+}
+
+<h1>Recommended Movies</h1>
+<p>Featured reference: @ViewBag.FeaturedFromViewData</p>
+
+<ul>
+    @foreach (var movie in movies)
+    {
+        <li>@movie</li>
+    }
+</ul>
+
+<p>
+    <a asp-controller="Movie" asp-action="Index">Back to Movie Info</a>
+</p>
