@@ -1,0 +1,36 @@
+﻿@model IEnumerable<WebApp.Models.Vehicle>
+
+@{
+    ViewData["Title"] = "Vehicles Above ₹200,000";
+}
+
+<h1>Vehicles Priced Above ₹200,000</h1>
+<p>Total Matching Vehicles: @ViewBag.TotalCount</p>
+
+<table border="1" cellpadding="6">
+    <thead>
+        <tr>
+            <th>Id</th>
+            <th>Brand</th>
+            <th>ModelName</th>
+            <th>Manufacturing Year</th>
+            <th>Price</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var v in Model)
+        {
+            <tr>
+                <td>@v.Id</td>
+                <td>@v.Brand</td>
+                <td>@v.ModelName</td>
+                <td>@v.ManufacturingYear</td>
+                <td>₹@v.Price.ToString("N0")</td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+<p>
+    <a asp-controller="Vehicle" asp-action="Index">Back to All Vehicles</a>
+</p>
