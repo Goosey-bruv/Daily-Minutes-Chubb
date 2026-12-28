@@ -1,0 +1,15 @@
+﻿@{
+    ViewData["Title"] = "Booking Confirmation";
+}
+
+<h1>Reservation Confirmation</h1>
+
+<p><strong>TempData (Message):</strong> @(TempData["ConfirmationMessage"] ?? "None / Expired")</p>
+<p><strong>TempData.Peek():</strong> @(ViewBag.PeekedMessage ?? "None / Expired")</p>
+<p><strong>ViewData (Hotel Name):</strong> @(ViewData["HotelName"] ?? "Not retained after redirect")</p>
+<p><strong>ViewBag (Room Type):</strong> @(ViewBag.RoomType ?? "Not retained after redirect")</p>
+
+<p>
+    <a asp-controller="Reservation" asp-action="Book">Book Again</a> |
+    <a asp-controller="Reservation" asp-action="Confirmation">Refresh Confirmation</a>
+</p>
